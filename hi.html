@@ -4,26 +4,27 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Village Sushi Bar | Japanese restaurant in Richmond, BC</title>
+    <title>Shift Studios | Websites for growing businesses</title>
     <meta name="description"
-        content="Sushi, sashimi, bento, tempura and hot Japanese dishes at Village Sushi Bar on No. 2 Road in Richmond, BC. Dine in or take out.">
+        content="Shift Studios designs and builds fast, clear websites for businesses that are ready to grow. A complete 5-page website for $300.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap"
         rel="stylesheet">
     <style>
         :root {
-            --rice: #F4F1EC;
-            --surface: #FBF9F6;
-            --ink: #1A1714;
-            --muted: #6A635B;
-            --line: #D9D3C9;
-            --tuna: #C23B2E;
-            --tuna-dark: #A12E23;
-            --nori: #1D2822;
-            --display: "Shippori Mincho", Georgia, serif;
-            --body: "Zen Kaku Gothic New", system-ui, -apple-system, "Segoe UI", sans-serif;
+            --paper: #EBEEF2;
+            --surface: #F8F9FB;
+            --ink: #121826;
+            --muted: #566074;
+            --line: #CDD3DD;
+            --cobalt: #2747F5;
+            --cobalt-dark: #1B34C4;
+            --sky: #B9C6FF;
+            --ease: cubic-bezier(.2, .8, .2, 1);
+            --display: "Bricolage Grotesque", Georgia, serif;
+            --body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
         }
 
         *,
@@ -33,16 +34,22 @@
         }
 
         html {
-            scroll-behavior: smooth
+            scroll-behavior: smooth;
+            overflow-x: hidden
         }
 
         body {
             margin: 0;
-            background: var(--rice);
+            background: var(--paper);
             color: var(--ink);
             font-family: var(--body);
             font-size: 1.0625rem;
-            line-height: 1.65
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased
+        }
+
+        main {
+            overflow-x: clip
         }
 
         a {
@@ -50,31 +57,26 @@
         }
 
         :focus-visible {
-            outline: 3px solid var(--tuna);
+            outline: 3px solid var(--cobalt);
             outline-offset: 3px;
-            border-radius: 3px
+            border-radius: 4px
         }
 
         .wrap {
-            width: min(1140px, 100% - 3rem);
+            width: min(1160px, 100% - 3rem);
             margin-inline: auto
         }
 
-        h1,
-        h2,
-        h3 {
-            font-family: var(--display);
-            font-weight: 700;
-            line-height: 1.1;
-            margin: 0;
-            letter-spacing: -.01em
-        }
-
-        /* Photo slots: your files live in the "images" folder. A gradient shows if a file is missing. */
-        .photo {
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat
+        .progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--cobalt);
+            transform-origin: left;
+            transform: scaleX(0);
+            z-index: 30
         }
 
         /* Header */
@@ -82,8 +84,7 @@
             position: sticky;
             top: 0;
             z-index: 10;
-            background: rgba(244, 241, 236, .94);
-            backdrop-filter: blur(8px);
+            background: rgba(235, 238, 242, .96);
             border-bottom: 1px solid var(--line)
         }
 
@@ -91,23 +92,55 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            height: 74px
+            height: 72px
         }
 
         .logo {
+            font-family: var(--display);
+            font-weight: 700;
+            font-size: 1.35rem;
+            letter-spacing: -.02em;
+            text-decoration: none;
             display: flex;
             align-items: center;
-            gap: .7rem;
-            text-decoration: none;
-            font: 700 1.35rem var(--display)
+            gap: .6rem
         }
 
         .logo i {
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            background: var(--tuna);
-            display: block
+            display: inline-block;
+            width: 22px;
+            height: 22px;
+            position: relative
+        }
+
+        .logo i::before,
+        .logo i::after {
+            content: "";
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            border-radius: 3px;
+            transition: transform .35s var(--ease)
+        }
+
+        .logo i::before {
+            left: 0;
+            top: 0;
+            background: var(--ink)
+        }
+
+        .logo i::after {
+            right: 0;
+            bottom: 0;
+            background: var(--cobalt)
+        }
+
+        .logo:hover i::before {
+            transform: translate(-3px, -3px)
+        }
+
+        .logo:hover i::after {
+            transform: translate(3px, 3px)
         }
 
         .nav ul {
@@ -121,7 +154,8 @@
         .nav ul a {
             text-decoration: none;
             font-weight: 500;
-            color: var(--muted)
+            color: var(--muted);
+            transition: color .15s
         }
 
         .nav ul a:hover {
@@ -130,298 +164,592 @@
 
         .btn {
             display: inline-block;
-            font: 700 1rem var(--body);
-            padding: .8rem 1.4rem;
-            border-radius: 6px;
-            background: var(--tuna);
+            font: 600 1rem var(--body);
+            padding: .85rem 1.4rem;
+            border-radius: 8px;
+            background: var(--cobalt);
             color: #fff;
             text-decoration: none;
-            transition: background .15s
+            border: 0;
+            cursor: pointer;
+            transition: background .15s, transform .2s var(--ease)
         }
 
         .btn:hover {
-            background: var(--tuna-dark)
+            background: var(--cobalt-dark);
+            transform: translateY(-2px)
         }
 
-        .btn.ghost {
+        .btn.quiet {
             background: transparent;
             color: var(--ink);
             box-shadow: inset 0 0 0 1.5px var(--ink)
         }
 
-        .btn.ghost:hover {
+        .btn.quiet:hover {
             background: var(--ink);
             color: #fff
         }
 
         .nav .btn {
-            padding: .55rem 1.1rem
+            padding: .6rem 1.1rem
         }
 
         /* Hero */
         .hero {
-            padding: 4.5rem 0 5rem
+            padding: 5.5rem 0 6rem
         }
 
         .hero .wrap {
             display: grid;
-            grid-template-columns: 1fr 1.05fr;
+            grid-template-columns: 1.05fr .95fr;
             gap: 4rem;
             align-items: center
         }
 
+        h1,
+        h2,
+        h3 {
+            font-family: var(--display);
+            letter-spacing: -.03em;
+            line-height: 1.02;
+            margin: 0
+        }
+
         h1 {
-            font-size: clamp(2.8rem, 6vw, 5rem)
+            font-size: clamp(2.9rem, 6.2vw, 5.2rem);
+            font-weight: 700
+        }
+
+        .w {
+            display: inline-block;
+            overflow: hidden;
+            vertical-align: top;
+            padding-bottom: .12em;
+            margin-bottom: -.12em
+        }
+
+        .w span {
+            display: inline-block;
+            transform: translateY(105%);
+            animation: rise .9s var(--ease) forwards;
+            animation-delay: calc(var(--i) * .08s + .1s)
+        }
+
+        @keyframes rise {
+            to {
+                transform: none
+            }
         }
 
         .hero p.lead {
-            font-size: 1.2rem;
+            font-size: 1.25rem;
             color: var(--muted);
-            max-width: 28em;
-            margin: 1.4rem 0 2rem
+            max-width: 30em;
+            margin: 1.6rem 0 2.2rem
         }
 
-        .actions {
+        .hero .actions {
             display: flex;
             gap: .9rem;
             flex-wrap: wrap
         }
 
-        .hero .photo {
-            aspect-ratio: 5/4;
-            border-radius: 4px;
-            background-color: var(--tuna);
-            background-image: var(--img), linear-gradient(135deg, #C23B2E 0%, #8E2A20 55%, #1D2822 100%)
+        .stack {
+            position: relative;
+            aspect-ratio: 1/0.9;
+            width: 100%
         }
 
-        /* Facts strip */
-        .facts {
-            background: var(--nori);
-            color: #fff
+        .win {
+            position: absolute;
+            width: 78%;
+            height: 70%;
+            border-radius: 12px;
+            border: 1.5px solid var(--ink);
+            background: var(--surface);
+            overflow: hidden
         }
 
-        .facts .wrap {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr)
-        }
-
-        .fact {
-            padding: 1.6rem 1.2rem;
-            border-left: 1px solid rgba(255, 255, 255, .15)
-        }
-
-        .fact:first-child {
-            border-left: 0;
-            padding-left: 0
-        }
-
-        .fact b {
-            display: block;
-            font: 700 1.6rem var(--display)
-        }
-
-        .fact span {
-            color: #B7C0B9;
-            font-size: .95rem
-        }
-
-        section {
-            padding: 5.5rem 0
-        }
-
-        .head {
+        .win .bar {
+            height: 30px;
+            border-bottom: 1.5px solid var(--ink);
             display: flex;
-            justify-content: space-between;
-            align-items: end;
-            gap: 2rem;
-            flex-wrap: wrap;
-            margin-bottom: 2.5rem
+            align-items: center;
+            gap: 6px;
+            padding: 0 12px;
+            background: var(--paper)
+        }
+
+        .win .bar b {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            border: 1.5px solid var(--ink);
+            display: block
+        }
+
+        .w1 {
+            left: 0;
+            top: 0;
+            background: var(--sky);
+            animation: shift1 1s var(--ease) both
+        }
+
+        .w2 {
+            left: 11%;
+            top: 13%;
+            background: var(--ink);
+            animation: shift2 1s .12s var(--ease) both
+        }
+
+        .w2 .bar {
+            background: #1d2538
+        }
+
+        .w2 .bar b {
+            border-color: #6c7690
+        }
+
+        .w3 {
+            left: 22%;
+            top: 26%;
+            animation: shift3 1s .24s var(--ease) both;
+            box-shadow: 10px 10px 0 var(--cobalt)
+        }
+
+        @keyframes shift1 {
+            from {
+                transform: translate(22%, 26%)
+            }
+
+            to {
+                transform: none
+            }
+        }
+
+        @keyframes shift2 {
+            from {
+                transform: translate(11%, 13%)
+            }
+
+            to {
+                transform: none
+            }
+        }
+
+        @keyframes shift3 {
+            from {
+                transform: translate(-22%, -26%);
+                opacity: 0
+            }
+
+            to {
+                transform: none;
+                opacity: 1
+            }
+        }
+
+        .mock {
+            padding: 1.1rem 1.2rem
+        }
+
+        .mock .h,
+        .mock .t {
+            transform-origin: left;
+            animation: draw .8s var(--ease) both
+        }
+
+        .mock .h {
+            height: 14px;
+            width: 62%;
+            background: var(--ink);
+            border-radius: 3px;
+            margin-bottom: 10px;
+            animation-delay: 1.3s
+        }
+
+        .mock .h.s {
+            width: 40%;
+            background: var(--cobalt);
+            animation-delay: 1.45s
+        }
+
+        .mock .t {
+            height: 7px;
+            background: var(--line);
+            border-radius: 3px;
+            margin-bottom: 7px;
+            animation-delay: 1.6s
+        }
+
+        .mock .t:nth-of-type(4) {
+            width: 85%
+        }
+
+        .mock .t:nth-of-type(5) {
+            width: 70%
+        }
+
+        @keyframes draw {
+            from {
+                transform: scaleX(0)
+            }
+
+            to {
+                transform: scaleX(1)
+            }
+        }
+
+        .mock .row {
+            display: flex;
+            gap: 8px;
+            margin-top: 14px
+        }
+
+        .mock .row span {
+            flex: 1;
+            height: 54px;
+            border-radius: 6px;
+            background: var(--paper);
+            border: 1.5px solid var(--line)
+        }
+
+        .mock .row span:first-child {
+            background: var(--cobalt);
+            border-color: var(--cobalt)
+        }
+
+        /* Scrolling marquee: slides sideways as you scroll */
+        .marquee {
+            background: var(--ink);
+            color: #fff;
+            overflow: hidden;
+            padding: 1.4rem 0;
+            display: grid;
+            gap: .2rem
+        }
+
+        .track {
+            display: flex;
+            width: max-content;
+            will-change: transform
+        }
+
+        .mq {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            flex-shrink: 0
+        }
+
+        .mq li {
+            font: 700 clamp(2.6rem, 7vw, 5.5rem)/1.15 var(--display);
+            letter-spacing: -.03em;
+            white-space: nowrap;
+            display: flex;
+            align-items: center
+        }
+
+        .mq li::after {
+            content: "";
+            width: .28em;
+            height: .28em;
+            border-radius: 20%;
+            background: var(--cobalt);
+            margin: 0 .6em
+        }
+
+        .mrow.o li {
+            color: transparent;
+            -webkit-text-stroke: 1.5px rgba(255, 255, 255, .75)
+        }
+
+        /* Sections */
+        section {
+            padding: 6rem 0
+        }
+
+        .intro {
+            display: grid;
+            grid-template-columns: 1fr 1.4fr;
+            gap: 4rem;
+            margin-bottom: 3.5rem
         }
 
         h2 {
-            font-size: clamp(2rem, 4vw, 3rem)
+            font-size: clamp(2rem, 4vw, 3.1rem);
+            font-weight: 700
         }
 
-        .head p {
+        .intro p {
+            color: var(--muted);
+            font-size: 1.15rem;
             margin: 0;
-            color: var(--muted);
-            max-width: 28em
+            max-width: 34em
         }
 
-        /* Menu */
-        .tabs {
-            display: flex;
-            gap: .5rem;
-            border-bottom: 1.5px solid var(--ink);
-            margin-bottom: 2.5rem;
-            flex-wrap: wrap
-        }
-
-        .tabs button {
-            font: 500 1.05rem var(--body);
-            background: none;
-            border: 0;
-            padding: .8rem 1.2rem;
-            cursor: pointer;
-            color: var(--muted);
-            border-bottom: 4px solid transparent;
-            margin-bottom: -1.5px
-        }
-
-        .tabs button[aria-selected="true"] {
-            color: var(--ink);
-            font-weight: 700;
-            border-bottom-color: var(--tuna)
-        }
-
-        .panel[hidden] {
-            display: none
-        }
-
-        .cols {
+        .package {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1rem 5rem
+            grid-template-columns: 1fr 1.4fr;
+            gap: 4rem;
+            align-items: start
         }
 
-        .group {
-            margin-bottom: 2.2rem
+        .price {
+            font: 700 clamp(4.5rem, 9vw, 7rem)/1 var(--display);
+            letter-spacing: -.04em;
+            margin: 1.5rem 0 .4rem;
+            transform-origin: left bottom
         }
 
-        .group h3 {
-            font-size: 1.5rem;
-            margin-bottom: .8rem
+        .price sup {
+            font-size: .4em;
+            vertical-align: top;
+            position: relative;
+            top: .25em;
+            margin-right: .08em
         }
 
-        .group ul {
+        .package .sub {
+            color: var(--muted);
+            margin: 0 0 2rem;
+            max-width: 20em
+        }
+
+        .included {
+            border-top: 1.5px solid var(--ink);
             list-style: none;
             margin: 0;
             padding: 0
         }
 
-        .group li {
-            display: flex;
-            gap: .8rem;
-            align-items: baseline;
-            padding: .55rem 0;
-            border-bottom: 1px dotted var(--line)
-        }
-
-        .group li span {
-            flex: 1
-        }
-
-        .group li small {
-            display: block;
-            color: var(--muted);
-            font-size: .9rem;
-            line-height: 1.4
-        }
-
-        .group li b {
-            font-weight: 700;
-            white-space: nowrap
-        }
-
-        .note {
-            color: var(--muted);
-            font-size: .95rem;
-            margin-top: 1rem
-        }
-
-        /* About + gallery */
-        .about {
-            background: var(--surface);
-            border-block: 1px solid var(--line)
-        }
-
-        .about .wrap {
+        .included li {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
+            grid-template-columns: 2rem 1fr;
+            gap: .5rem;
+            padding: 1.4rem 0;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .included li::before {
+            content: "";
+            width: 14px;
+            height: 14px;
+            margin-top: .45rem;
+            border-radius: 3px;
+            background: var(--cobalt);
+            transition: transform .5s var(--ease)
+        }
+
+        .included li:hover::before {
+            transform: rotate(90deg) scale(1.2)
+        }
+
+        .included h3 {
+            font-size: 1.45rem;
+            font-weight: 500;
+            margin-bottom: .3rem
+        }
+
+        .included p {
+            margin: 0;
+            color: var(--muted);
+            max-width: 34em
+        }
+
+        .work {
+            background: var(--ink);
+            color: #fff
+        }
+
+        .work .intro p {
+            color: #A8B1C6
+        }
+
+        .feature {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 3.5rem;
             align-items: center
         }
 
-        .about p {
-            color: var(--muted);
-            margin: 1.2rem 0 0;
-            max-width: 32em
+        .shot {
+            display: block;
+            position: relative;
+            aspect-ratio: 16/10;
+            border-radius: 10px;
+            border: 1.5px solid #3A4358;
+            overflow: hidden;
+            background: linear-gradient(135deg, #2747F5 0%, #1B34C4 45%, #121826 100%);
+            transition: border-color .2s
         }
 
-        .gallery {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1rem
+        .shot img {
+            position: absolute;
+            left: 0;
+            top: -14%;
+            width: 100%;
+            height: 128%;
+            object-fit: cover;
+            display: block
         }
 
-        .gallery .photo {
-            aspect-ratio: 1;
-            border-radius: 4px
+        .shot:hover {
+            border-color: var(--sky)
         }
 
-        .gallery .photo:first-child {
-            grid-row: span 2;
-            aspect-ratio: auto
+        .feature h3 {
+            font-size: 2rem;
+            font-weight: 500;
+            margin-bottom: .8rem
         }
 
-        .g1 {
-            background-image: var(--img), linear-gradient(160deg, #E8B7A8, #C23B2E)
+        .feature p {
+            color: #A8B1C6;
+            margin: 0 0 1.6rem;
+            max-width: 26em
         }
 
-        .g2 {
-            background-image: var(--img), linear-gradient(160deg, #3B4A42, #1D2822)
+        .feature .actions {
+            display: flex;
+            gap: .9rem;
+            flex-wrap: wrap
         }
 
-        .g3 {
-            background-image: var(--img), linear-gradient(160deg, #F0D9A8, #D9A441)
-        }
-
-        /* Visit */
-        .visit .wrap {
-            display: grid;
-            grid-template-columns: .9fr 1.1fr;
-            gap: 4rem
-        }
-
-        .visit dl {
-            margin: 2rem 0 0
-        }
-
-        .visit dt {
-            font-weight: 700;
-            margin-top: 1.3rem
-        }
-
-        .visit dd {
-            margin: .2rem 0 0;
-            color: var(--muted)
-        }
-
-        .visit dd a {
+        .feature a.btn {
+            background: #fff;
             color: var(--ink)
         }
 
-        .map {
-            border: 0;
-            width: 100%;
-            min-height: 380px;
-            height: 100%;
-            border-radius: 4px;
-            filter: grayscale(.2)
+        .feature a.btn:hover {
+            background: var(--sky)
+        }
+
+        .feature a.btn.quiet {
+            background: transparent;
+            color: #fff;
+            box-shadow: inset 0 0 0 1.5px #fff
+        }
+
+        .feature a.btn.quiet:hover {
+            background: #fff;
+            color: var(--ink)
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            counter-reset: s
+        }
+
+        .step {
+            padding-top: 1.2rem;
+            background: linear-gradient(var(--ink), var(--ink)) top left/calc(var(--ln, 1) * 100%) 1.5px no-repeat
+        }
+
+        .step::before {
+            counter-increment: s;
+            content: counter(s);
+            font: 700 2.6rem/1 var(--display);
+            color: var(--cobalt);
+            display: block;
+            margin-bottom: .8rem
+        }
+
+        .step h3 {
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin-bottom: .5rem
+        }
+
+        .step p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 1rem
+        }
+
+        .cta {
+            background: var(--cobalt);
+            color: #fff;
+            padding: 5.5rem 0;
+            position: relative;
+            overflow: hidden
+        }
+
+        .sq {
+            position: absolute;
+            border-radius: 28px;
+            pointer-events: none
+        }
+
+        .sq.a {
+            width: 220px;
+            height: 220px;
+            right: 6%;
+            top: -40px;
+            background: rgba(255, 255, 255, .12)
+        }
+
+        .sq.b {
+            width: 150px;
+            height: 150px;
+            right: 20%;
+            top: 60%;
+            background: rgba(18, 24, 38, .25)
+        }
+
+        .cta .wrap {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1
+        }
+
+        .cta h2 {
+            max-width: 14em
+        }
+
+        .cta p {
+            margin: 1rem 0 0;
+            color: #D6DDFF;
+            max-width: 30em
+        }
+
+        .cta .btn {
+            background: #fff;
+            color: var(--ink)
+        }
+
+        .cta .btn:hover {
+            background: var(--paper)
         }
 
         footer {
-            background: var(--ink);
-            color: #B9B2A8;
-            padding: 2.5rem 0;
+            padding: 3rem 0;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
             font-size: .95rem
         }
 
         footer .wrap {
             display: flex;
             justify-content: space-between;
-            gap: 1rem;
+            gap: 1.5rem;
             flex-wrap: wrap
+        }
+
+        footer a {
+            text-decoration: none
+        }
+
+        footer a:hover {
+            color: var(--ink)
         }
 
         @media (max-width:900px) {
@@ -430,38 +758,33 @@
             }
 
             .hero {
-                padding: 3rem 0 3.5rem
+                padding: 3.5rem 0 4rem
             }
 
             .hero .wrap,
-            .about .wrap,
-            .visit .wrap,
-            .cols {
+            .intro,
+            .package,
+            .feature {
                 grid-template-columns: 1fr;
                 gap: 2rem
             }
 
-            .facts .wrap {
+            .steps {
                 grid-template-columns: 1fr 1fr
-            }
-
-            .fact:nth-child(3) {
-                border-left: 0;
-                padding-left: 0
             }
 
             section {
                 padding: 4rem 0
             }
 
-            .map {
-                min-height: 300px
+            .stack {
+                max-width: 480px
             }
         }
 
-        @media (prefers-reduced-motion:reduce) {
-            html {
-                scroll-behavior: auto
+        @media (max-width:520px) {
+            .steps {
+                grid-template-columns: 1fr
             }
         }
     </style>
@@ -469,17 +792,19 @@
 
 <body>
 
+    <div class="progress" aria-hidden="true"></div>
+
     <header class="site">
         <div class="wrap nav">
-            <a class="logo" href="#top"><i></i>Village Sushi Bar</a>
+            <a class="logo" href="#top" aria-label="Shift Studios home"><i></i>Shift Studios</a>
             <nav aria-label="Main">
                 <ul>
-                    <li><a href="#menu">Menu</a></li>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#visit">Visit</a></li>
+                    <li><a href="#package">Package</a></li>
+                    <li><a href="#work">Work</a></li>
+                    <li><a href="#process">Process</a></li>
                 </ul>
             </nav>
-            <a class="btn" href="tel:+16042711067">Call to order</a>
+            <a class="btn" href="#contact">Start a project</a>
         </div>
     </header>
 
@@ -487,296 +812,316 @@
 
         <div class="hero">
             <div class="wrap">
-                <div>
-                    <h1>Sushi and Japanese comfort food in Richmond.</h1>
-                    <p class="lead">Nigiri, rolls, sashimi, bento boxes and hot plates, served in a relaxed
-                        neighbourhood spot on No. 2 Road. Eat in or take it home.</p>
+                <div class="hero-copy">
+                    <h1 aria-label="Websites built to move your business forward."><span class="w"
+                            aria-hidden="true"><span style="--i:0">Websites</span></span> <span class="w"
+                            aria-hidden="true"><span style="--i:1">built</span></span> <span class="w"
+                            aria-hidden="true"><span style="--i:2">to</span></span> <span class="w"
+                            aria-hidden="true"><span style="--i:3">move</span></span> <span class="w"
+                            aria-hidden="true"><span style="--i:4">your</span></span> <span class="w"
+                            aria-hidden="true"><span style="--i:5">business</span></span> <span class="w"
+                            aria-hidden="true"><span style="--i:6">forward.</span></span></h1>
+                    <p class="lead">Shift Studios designs and builds fast, clear websites for businesses that have
+                        outgrown their current one. A complete five-page site, live on the web, for $300.</p>
                     <div class="actions">
-                        <a class="btn" href="#menu">See the menu</a>
-                        <a class="btn ghost" href="#visit">Get directions</a>
+                        <a class="btn" href="#contact">Start a project</a>
+                        <a class="btn quiet" href="#package">See what's included</a>
                     </div>
                 </div>
-                <!-- HERO PHOTO -->
-                <div class="photo" style="--img:url('images/hero.png')" role="img"
-                    aria-label="Sushi platter with nigiri, rolls and tobiko gunkan"></div>
+
+                <div class="stack" role="img" aria-label="Three browser windows layered and offset from each other">
+                    <div class="win w1">
+                        <div class="bar"><b></b><b></b><b></b></div>
+                    </div>
+                    <div class="win w2">
+                        <div class="bar"><b></b><b></b><b></b></div>
+                    </div>
+                    <div class="win w3">
+                        <div class="bar"><b></b><b></b><b></b></div>
+                        <div class="mock">
+                            <div class="h"></div>
+                            <div class="h s"></div>
+                            <div class="t"></div>
+                            <div class="t"></div>
+                            <div class="t"></div>
+                            <div class="row"><span></span><span></span><span></span></div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
 
-        <div class="facts">
-            <div class="wrap">
-                <div class="fact"><b>4.5 stars</b><span>from 220 Google reviews</span></div>
-                <div class="fact"><b>$10&ndash;20</b><span>per person</span></div>
-                <div class="fact"><b>Dine-in</b><span>and takeout</span></div>
-                <div class="fact"><b>Party trays</b><span>for 36 to 60 pieces</span></div>
+        <div class="marquee" aria-label="What's included in the package">
+            <div class="mrow">
+                <div class="track">
+                    <ul class="mq">
+                        <li>5 custom pages</li>
+                        <li>Unlimited stock images and banners</li>
+                        <li>Interactive UI design</li>
+                        <li>Cross-browser compatible</li>
+                        <li>Complete deployment</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mrow o" aria-hidden="true">
+                <div class="track">
+                    <ul class="mq">
+                        <li>5 custom pages</li>
+                        <li>Unlimited stock images and banners</li>
+                        <li>Interactive UI design</li>
+                        <li>Cross-browser compatible</li>
+                        <li>Complete deployment</li>
+                    </ul>
+                </div>
             </div>
         </div>
 
-        <section id="menu">
+        <section id="package">
+            <div class="wrap package">
+                <div>
+                    <h2>One package. Everything included.</h2>
+                    <div class="price"><sup>$</sup><span id="count">300</span></div>
+                    <p class="sub">One-time price for the complete website.</p>
+                    <a class="btn" href="#contact">Get started</a>
+                </div>
+                <ul class="included">
+                    <li>
+                        <div>
+                            <h3>5 unique pages</h3>
+                            <p>Five pages designed for your business, like home, services, about, gallery and contact.
+                                Not a template with your logo on it.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div>
+                            <h3>Unlimited stock images and banners</h3>
+                            <p>We find and place the photos and banners your site needs, as many as the design calls
+                                for.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div>
+                            <h3>Interactive UI design</h3>
+                            <p>Menus, tabs, buttons and forms that respond when your visitors use them, so the site
+                                feels alive.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div>
+                            <h3>Cross-browser compatible</h3>
+                            <p>Your site works in Chrome, Safari, Firefox and Edge, on phones, tablets and computers.
+                            </p>
+                        </div>
+                    </li>
+                    <li>
+                        <div>
+                            <h3>Complete deployment</h3>
+                            <p>We put the site live on the internet for you, so you don't have to set anything up.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="work" id="work">
             <div class="wrap">
-                <div class="head">
-                    <h2>Menu</h2>
-                    <p>A selection of what we serve. Prices are in CAD and may change, so call if you want to confirm.
-                    </p>
+                <div class="intro">
+                    <h2>Our work</h2>
+                    <p>A look at a site we've built for a local business.</p>
                 </div>
-
-                <div class="tabs" role="tablist" aria-label="Menu categories">
-                    <button role="tab" id="t1" aria-selected="true" aria-controls="p1">Sushi &amp; sashimi</button>
-                    <button role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">Combos &amp;
-                        bento</button>
-                    <button role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1">Hot
-                        kitchen</button>
-                </div>
-
-                <div class="panel" id="p1" role="tabpanel" aria-labelledby="t1">
-                    <div class="cols">
-                        <div>
-                            <div class="group">
-                                <h3>Nigiri</h3>
-                                <ul>
-                                    <li><span>Salmon nigiri</span><b>2.75</b></li>
-                                    <li><span>Chopped scallop nigiri</span><b>3.75</b></li>
-                                    <li><span>Unagi (eel) nigiri</span><b>3.75</b></li>
-                                </ul>
-                            </div>
-                            <div class="group">
-                                <h3>Rolls</h3>
-                                <ul>
-                                    <li><span>Negitoro roll</span><b>4.75</b></li>
-                                    <li><span>Chopped scallop roll</span><b>5.50</b></li>
-                                    <li><span>Ebi salad roll<small>Boiled prawn, lettuce, cucumber,
-                                                mayo</small></span><b>5.50</b></li>
-                                    <li><span>Mixed roll<small>Tuna, salmon, cucumber</small></span><b>5.50</b></li>
-                                    <li><span>Futomaki, 6 pcs<small>Spinach, egg, shiitake,
-                                                cucumber</small></span><b>6.00</b></li>
-                                    <li><span>Dragon roll<small>BBQ eel, prawns, lettuce,
-                                                cucumber</small></span><b>7.50</b></li>
-                                    <li><span>Deluxe futomaki</span><b>8.25</b></li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="group">
-                                <h3>Sashimi</h3>
-                                <ul>
-                                    <li><span>Salmon sashimi, 5 pcs</span><b>12.50</b></li>
-                                    <li><span>Tuna sashimi, 5 pcs</span><b>12.50</b></li>
-                                    <li><span>Appetizer sashimi<small>4 pcs tuna, 3 pcs
-                                                salmon</small></span><b>17.50</b></li>
-                                    <li><span>Chirashi<small>Assorted sashimi on sushi rice</small></span><b>18.50</b>
-                                    </li>
-                                    <li><span>Shimesaba (pickled mackerel)<small>5 pcs, as sashimi or
-                                                nigiri</small></span></li>
-                                </ul>
-                            </div>
-                            <div class="group">
-                                <h3>Specials</h3>
-                                <ul>
-                                    <li><span>Blue fin tuna red (otoro)</span></li>
-                                    <li><span>Hamachi belly</span></li>
-                                    <li><span>Local uni<small>As sashimi or nigiri</small></span></li>
-                                </ul>
-                                <p class="note">Specials depend on the day's catch. Ask what's in.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="panel" id="p2" role="tabpanel" aria-labelledby="t2" hidden>
-                    <div class="cols">
-                        <div>
-                            <div class="group">
-                                <h3>Combos</h3>
-                                <ul>
-                                    <li><span>Sushi combo, 9 pcs<small>California roll, plus 1 pc each salmon, tuna and
-                                                prawn nigiri</small></span><b>13.00</b></li>
-                                    <li><span>Trio roll combo, 18 pcs<small>Salmon roll, tuna roll, California
-                                                roll</small></span><b>13.75</b></li>
-                                    <li><span>Trio nigiri combo, 6 pcs<small>2 pcs each salmon, tuna,
-                                                prawn</small></span><b>16.25</b></li>
-                                    <li><span>Dinner special<small>1 pc each ebi, tuna and salmon nigiri, plus 3 pcs
-                                                spicy tuna roll</small></span></li>
-                                </ul>
-                            </div>
-                            <div class="group">
-                                <h3>Party trays</h3>
-                                <ul>
-                                    <li><span>Samurai tray<small>36 pcs</small></span></li>
-                                    <li><span>Sumo tray<small>45 pcs</small></span></li>
-                                    <li><span>Vegetarian tray<small>60 pcs</small></span></li>
-                                </ul>
-                                <p class="note">Planning a gathering? Call ahead to order.</p>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="group">
-                                <h3>Bento &amp; grilled fish</h3>
-                                <ul>
-                                    <li><span>Mega bento<small>Chicken or beef teriyaki, tempura, Alaska roll, 3 pcs
-                                                gyoza, salad, ebi sunomono, miso soup</small></span></li>
-                                    <li><span>Steveston bento<small>Sashimi, 3 pcs nigiri, tempura, Steveston roll,
-                                                salad, ebi sunomono, miso soup</small></span></li>
-                                    <li><span>Grilled fish combo<small>Grilled saba and yellow corvina, miso soup,
-                                                salad, rice, marinated veggie</small></span></li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="panel" id="p3" role="tabpanel" aria-labelledby="t3" hidden>
-                    <div class="cols">
-                        <div>
-                            <div class="group">
-                                <h3>Starters &amp; salads</h3>
-                                <ul>
-                                    <li><span>Ebi sunomono<small>Also available as vege or
-                                                tako</small></span><b>6.50</b></li>
-                                    <li><span>Gomae<small>Spinach with sesame sauce</small></span></li>
-                                    <li><span>Tuna gomae</span></li>
-                                    <li><span>Seaweed salad (wakame)</span></li>
-                                    <li><span>House green salad</span></li>
-                                    <li><span>Seafood salad</span></li>
-                                </ul>
-                            </div>
-                            <div class="group">
-                                <h3>Tempura</h3>
-                                <ul>
-                                    <li><span>Appetizer tempura<small>2 pcs prawn, 4 pcs veg</small></span></li>
-                                    <li><span>Prawn tempura<small>7 pcs</small></span></li>
-                                    <li><span>Vegetable tempura<small>9 pcs</small></span></li>
-                                    <li><span>Yam tempura<small>7 pcs</small></span></li>
-                                    <li><span>Prawn &amp; yam tempura<small>4 pcs each</small></span></li>
-                                    <li><span>Assorted tempura<small>4 pcs prawn, 2 pcs fish, 6 pcs veg</small></span>
-                                    </li>
-                                </ul>
-                            </div>
-                            <div class="group">
-                                <h3>Noodles</h3>
-                                <ul>
-                                    <li><span>Chicken udon</span><b>12.50</b></li>
-                                    <li><span>Udon<small>Plain, vegetable, beef, tempura, nabeyaki or
-                                                seafood</small></span></li>
-                                    <li><span>Miso ramen</span></li>
-                                    <li><span>Yakisoba &amp; yakiudon<small>Pan-fried with vegetable, chicken, beef or
-                                                seafood</small></span></li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="group">
-                                <h3>Rice bowls</h3>
-                                <ul>
-                                    <li><span>Chicken teri don</span></li>
-                                    <li><span>Beef teri don</span></li>
-                                    <li><span>Oyako don</span></li>
-                                    <li><span>Gyu don</span></li>
-                                    <li><span>Ten don</span></li>
-                                    <li><span>Katsu don<small>Pork or chicken</small></span></li>
-                                    <li><span>Unagi don</span></li>
-                                </ul>
-                            </div>
-                            <div class="group">
-                                <h3>Teriyaki &amp; katsu</h3>
-                                <ul>
-                                    <li><span>Teriyaki<small>Chicken, beef, Atlantic salmon, sockeye salmon, seafood or
-                                                tofu</small></span></li>
-                                    <li><span>Chicken breast katsu</span></li>
-                                    <li><span>Pork katsu</span></li>
-                                </ul>
-                            </div>
-                            <div class="group">
-                                <h3>Sukiyaki &amp; Korean dishes</h3>
-                                <ul>
-                                    <li><span>Sukiyaki<small>For 2, or vegetable, seafood, beef, noodle or
-                                                abalone</small></span></li>
-                                    <li><span>Soon-dubu</span></li>
-                                    <li><span>Bibimbap</span></li>
-                                    <li><span>Dolsot bibimbap<small>Dine-in only</small></span></li>
-                                    <li><span>Spicy pork</span></li>
-                                </ul>
-                            </div>
+                <div class="feature">
+                    <!-- Looks for hero.png in pics/, then the same folder, then images/ -->
+                    <a class="shot" href="hi.html" aria-label="View the Village Sushi Bar website">
+                        <img id="work-img" loading="lazy" decoding="async" src="pics/hero.png"
+                            alt="Sushi platter from Village Sushi Bar"
+                            data-fallbacks="hero.png,images/hero.png,pics/hero_1.png,hero_1.png,Pics/hero.png,Images/hero.png">
+                    </a>
+                    <div>
+                        <h3>Village Sushi Bar</h3>
+                        <p>A website for a Richmond sushi restaurant, with a full tabbed menu, photo gallery, map and
+                            one-tap calling for takeout orders.</p>
+                        <div class="actions">
+                            <a class="btn" href="hi.html">View the site</a>
+                            <a class="btn quiet" href="#contact">Get a site like this</a>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section class="about" id="about">
+        <section id="process">
+            <div class="wrap">
+                <div class="intro">
+                    <h2>How a project works</h2>
+                    <p>You'll always know what's happening and what we need from you.</p>
+                </div>
+                <div class="steps">
+                    <div class="step">
+                        <h3>Discovery</h3>
+                        <p>We learn about your business, your customers and what you want your site to do.</p>
+                    </div>
+                    <div class="step">
+                        <h3>Design</h3>
+                        <p>You review real page designs, and we revise until they feel right.</p>
+                    </div>
+                    <div class="step">
+                        <h3>Build</h3>
+                        <p>We build the site, add your content and images, and test it in every major browser.</p>
+                    </div>
+                    <div class="step">
+                        <h3>Launch</h3>
+                        <p>We deploy the site live and make sure everything works before we hand it over.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="cta" id="contact">
+            <i class="sq a"></i><i class="sq b"></i>
             <div class="wrap">
                 <div>
-                    <h2>A neighbourhood sushi bar.</h2>
-                    <p>Village Sushi Bar serves the sushi and Japanese dishes people order again and again, from simple
-                        salmon nigiri to bento boxes, hot noodle bowls and a few Korean favourites. It's an easy place
-                        for a quick lunch, a family dinner, or a tray for the office.</p>
-                    <p>Dining in or taking out, the menu stays friendly on the wallet, with most people spending $10 to
-                        $20.</p>
+                    <h2>Ready for a website that works as hard as you do?</h2>
+                    <p>Tell us about your business and we'll get back to you with next steps.</p>
                 </div>
-                <!-- GALLERY -->
-                <div class="gallery">
-                    <div class="photo g1" style="--img:url('images/photo1.png')" role="img"
-                        aria-label="Chirashi bowl with sashimi, prawn and tamago"></div>
-                    <div class="photo g2" style="--img:url('images/photo2.png')" role="img"
-                        aria-label="Box of nigiri with salmon, tuna, scallop and tobiko"></div>
-                    <div class="photo g3" style="--img:url('images/photo3.png')" role="img"
-                        aria-label="Rice bowls and a box of sushi rolls"></div>
-                </div>
+                <a class="btn" href="mailto:shiftstudiosweb@gmail.com">Email shiftstudiosweb@gmail.com</a>
             </div>
-        </section>
-
-        <section class="visit" id="visit">
-            <div class="wrap">
-                <div>
-                    <h2>Visit us</h2>
-                    <dl>
-                        <dt>Address</dt>
-                        <dd>13020 No. 2 Rd #150<br>Richmond, BC V7E 6S3</dd>
-                        <dt>Phone</dt>
-                        <dd><a href="tel:+16042711067">(604) 271-1067</a></dd>
-                        <dt>Hours</dt>
-                        <dd><!-- Add your full opening hours here -->Call or check Google Maps for today's hours.</dd>
-                    </dl>
-                    <div class="actions" style="margin-top:2rem">
-                        <a class="btn"
-                            href="https://www.google.com/maps/search/?api=1&query=Village+Sushi+Bar+13020+No+2+Rd+%23150+Richmond+BC"
-                            target="_blank" rel="noopener">Get directions</a>
-                        <a class="btn ghost" href="tel:+16042711067">Call to order</a>
-                    </div>
-                </div>
-                <iframe class="map" title="Map showing Village Sushi Bar" loading="lazy"
-                    referrerpolicy="no-referrer-when-downgrade"
-                    src="https://www.google.com/maps?q=13020+No+2+Rd+%23150+Richmond+BC+V7E+6S3&output=embed"></iframe>
-            </div>
-        </section>
+        </div>
 
     </main>
 
     <footer>
         <div class="wrap">
-            <span>&copy; 2026 Village Sushi Bar</span>
-            <span>13020 No. 2 Rd #150, Richmond, BC &middot; (604) 271-1067</span>
+            <span>&copy; 2026 Shift Studios. All rights reserved.</span>
+            <span><a href="#">Privacy</a> &nbsp; <a href="#">Terms</a></span>
         </div>
     </footer>
 
     <script>
         (function () {
-            var tabs = document.querySelectorAll('[role="tab"]');
-            function show(tab) {
-                tabs.forEach(function (t) {
-                    var on = t === tab;
-                    t.setAttribute('aria-selected', on);
-                    t.tabIndex = on ? 0 : -1;
-                    document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+            var $ = function (s) { return [].slice.call(document.querySelectorAll(s)) };
+            var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)) };
+            var ease = function (p) { return 1 - Math.pow(1 - p, 3) };
+            var vh = innerHeight, ticking = false, vis = true;
+
+            /* Work image: try other locations if pics/hero.png is missing */
+            var img = document.getElementById('work-img');
+            if (img) {
+                var list = (img.getAttribute('data-fallbacks') || '').split(','), n = 0;
+                img.addEventListener('error', function () {
+                    if (n < list.length) { img.src = list[n++]; } else { img.style.display = 'none'; }
                 });
             }
-            tabs.forEach(function (t, i) {
-                t.addEventListener('click', function () { show(t) });
-                t.addEventListener('keydown', function (e) {
-                    var n = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : null;
-                    if (n === null) return;
-                    n = (n + tabs.length) % tabs.length;
-                    tabs[n].focus(); show(tabs[n]);
-                });
+
+            /* Marquee: repeat each row so it can loop forever */
+            var marquee = document.querySelector('.marquee');
+            var rows = $('.mrow').map(function (r) {
+                var t = r.querySelector('.track'), f = t.querySelector('.mq');
+                for (var i = 0; i < 3; i++) { var c = f.cloneNode(true); c.setAttribute('aria-hidden', 'true'); t.appendChild(c); }
+                return { track: t, list: f, w: 0 };
             });
+            function measure() { rows.forEach(function (r) { r.w = r.list.offsetWidth }) }
+            measure();
+            if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { measure(); wake() });
+
+            /* Only write a style when its value actually changed */
+            function put(el, k, v) {
+                var c = el._c || (el._c = {});
+                if (c[k] === v) return;
+                c[k] = v;
+                if (k.charAt(0) === '-') el.style.setProperty(k, v); else el.style[k] = v;
+            }
+            function prog(top, a, b) { return clamp((vh * a - top) / (vh * (a - b)), 0, 1) }
+            function mid(r) { return r.top + r.height / 2 - vh / 2 }
+
+            var S = [];
+            function add(sel, fn) { $(sel).forEach(function (el, i) { S.push({ el: el, i: i, fn: fn, done: false }) }) }
+            function slide(x, y, alt) {
+                return function (el, i, r) {
+                    var e = ease(prog(r.top, .98, .62)), s = alt && i % 2 ? -1 : 1;
+                    put(el, 'translate', (s * x * (1 - e)) + 'px ' + (y * (1 - e)) + 'px');
+                    put(el, 'opacity', e);
+                };
+            }
+            add('.intro h2', slide(-90, 0));
+            add('.intro p', slide(90, 0));
+            add('.package>div:first-child h2', slide(-90, 0));
+            add('.package .sub', slide(0, 50));
+            add('.package .btn', slide(0, 60));
+            add('.included li', slide(130, 0, true));
+            add('.feature>div', slide(110, 0));
+            add('.cta .wrap>div', slide(-110, 0));
+            add('.cta .btn', slide(0, 70));
+            add('.step', function (el, i, r) {
+                var p = ease(prog(r.top, .98, .7));
+                put(el, 'translate', '0 ' + (90 * (1 - p)) + 'px');
+                put(el, 'opacity', p);
+                put(el, '--ln', p);
+            });
+            var count = document.getElementById('count'), shown = '';
+            add('.price', function (el, i, r) {
+                var p = ease(prog(r.top, .95, .45));
+                put(el, 'scale', .55 + .45 * p);
+                put(el, 'opacity', .2 + .8 * p);
+                var v = String(Math.round(300 * p));
+                if (v !== shown) { shown = v; count.textContent = v }
+            });
+            add('.shot', function (el, i, r) {
+                var p = ease(prog(r.top, .98, .4));
+                put(el, 'scale', .8 + .2 * p);
+                put(el, 'opacity', .25 + .75 * p);
+            });
+            add('.shot img', function (el, i, r) { put(el, 'translate', '0 ' + (mid(r) * -.12) + 'px') });
+            add('.sq.a', function (el, i, r) { var m = mid(r); put(el, 'translate', '0 ' + (m * -.4) + 'px'); put(el, 'rotate', (m * .09) + 'deg') });
+            add('.sq.b', function (el, i, r) { var m = mid(r); put(el, 'translate', '0 ' + (m * .3) + 'px'); put(el, 'rotate', (m * -.12) + 'deg') });
+
+            var copy = document.querySelector('.hero-copy'),
+                w1 = document.querySelector('.w1'), w2 = document.querySelector('.w2'), w3 = document.querySelector('.w3'),
+                bar = document.querySelector('.progress');
+
+            function wake() { if (!ticking) { ticking = true; requestAnimationFrame(tick) } }
+
+            function tick(t) {
+                ticking = false;
+                var sy = scrollY, d = document.documentElement, max = d.scrollHeight - d.clientHeight;
+
+                /* 1. read everything first */
+                var rects = S.map(function (s) { return s.el.getBoundingClientRect() });
+
+                /* 2. then write */
+                put(bar, 'transform', 'scaleX(' + (max > 0 ? sy / max : 0) + ')');
+
+                if (sy < 1600) {
+                    put(copy, 'translate', '0 ' + (sy * .22) + 'px');
+                    put(copy, 'opacity', clamp(1 - sy / 620, .08, 1));
+                    put(w1, 'translate', (-sy * .1) + 'px ' + (sy * .3) + 'px');
+                    put(w2, 'translate', '0 ' + (sy * .1) + 'px');
+                    put(w3, 'translate', (sy * .1) + 'px ' + (-sy * .16) + 'px');
+                }
+
+                if (vis) {
+                    var off = sy * .7 + t * .04;
+                    rows.forEach(function (r, i) {
+                        if (!r.w) return;
+                        var o = off % r.w;
+                        put(r.track, 'transform', 'translateX(' + (i ? (-r.w + o) : -o) + 'px)');
+                    });
+                }
+
+                for (var k = 0; k < S.length; k++) {
+                    var s = S[k], r = rects[k];
+                    if (s.done && (r.bottom < -400 || r.top > vh + 400)) continue;   /* far off screen: skip */
+                    s.fn(s.el, s.i, r); s.done = true;
+                }
+
+                if (vis) wake();   /* keep going only while the marquee is on screen */
+            }
+
+            addEventListener('scroll', wake, { passive: true });
+            addEventListener('resize', function () { vh = innerHeight; measure(); wake() });
+            if ('IntersectionObserver' in window) {
+                new IntersectionObserver(function (e) { vis = e[0].isIntersecting; if (vis) wake() }).observe(marquee);
+            }
+            wake();
         })();
     </script>
 </body>
